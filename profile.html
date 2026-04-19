@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Profile - DailyDash</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<div class="auth-box">
+  <h2>My Profile</h2>
+
+  <img id="profilePreview" src="https://via.placeholder.com/100" class="profile-pic">
+  <input type="file" id="profileImage" accept="image/*">
+
+  <input type="text" id="profileName" placeholder="Your Name">
+  <input type="email" id="profileEmail" disabled>
+
+  <h3>Saved Address</h3>
+  <textarea id="address" placeholder="Enter your delivery address"></textarea>
+  <button onclick="saveAddress()">Save Address</button>
+
+  <h3>Change Password</h3>
+  <input type="password" id="oldPassword" placeholder="Old Password">
+  <input type="password" id="newPassword" placeholder="New Password">
+  <button onclick="changePassword()">Update Password</button>
+
+  <button onclick="updateProfile()">Update Profile</button>
+  <button onclick="logoutUser()" style="background:#e74a3b;">Logout</button>
+
+  <h3>Your Orders</h3>
+  <div id="orderHistory"></div>
+</div>
+
+<script>
+const email = localStorage.getItem("loggedInEmail");
+let userData = JSON.parse(localStorage.getItem(email));
+
+if (!userData) window.location.href = "login.html";
+
+// Load basic data
+profileName.value = userData.name;
+profileEmail.value = userData.email;
+if (userData.photo) profilePreview.src = userData.photo;
+if (userData.address) address.value = userData.address;
+
+// Profile image preview
+profileImage.addEventListener("change", function () {
+  const reader = new FileReader();
+  reader.onload = e => profilePreview.src = e.target.result;
+  reader.readAsDataURL(this.files[0]);
+});
+
+function updateProfile() {
+  userData.name = profileName.value;
+  userData.photo = profilePreview.src;
+  localStorage.setItem(email, JSON.stringify(userData));
+  localStorage.setItem("loggedInUser", userData.name);
+  alert("Profile Updated!");
+}
+
+function saveAddress() {
+  userData.address = address.value;
+  localStorage.setItem(email, JSON.stringify(userData));
+  alert("Address Saved!");
+}
+
+function changePassword() {
+  const oldPass = oldPassword.value;
+  const newPass = newPassword.value;
+
+  if (oldPass !== userData.password) {
+    alert("Old password incorrect!");
+    return;
+  }
+
+  userData.password = newPass;
+  localStorage.setItem(email, JSON.stringify(userData));
+  alert("Password Updated!");
+}
+
+function logoutUser() {
+  localStorage.removeItem("loggedInUser");
+  localStorage.removeItem("loggedInEmail");
+  window.location.href = "login.html";
+}
+
+// 🛒 ORDER HISTORY LOAD
+function loadOrders() {
+  const orders = JSON.parse(localStorage.getItem("orders_" + email)) || [];
+  const container = document.getElementById("orderHistory");
+
+  if (orders.length === 0) {
+    container.innerHTML = "<p>No orders yet</p>";
+    return;
+  }
+
+  container.innerHTML = orders.map(order => `
+    <div style="border:1px solid #ddd;padding:10px;margin:5px 0">
+      <b>Order ID:</b> ${order.id}<br>
+      <b>Total:</b> ₹${order.total}<br>
+      <b>Date:</b> ${order.date}
+    </div>
+  `).join("");
+}
+
+loadOrders();
+</script>
+
+</body>
+</html>

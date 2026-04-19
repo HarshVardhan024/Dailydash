@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyDash</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet"
+    href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <header>
+            <nav class="navbar">
+                <a href="index.html" class="navbar-logo">DailyDash</a>
+            
+                <ul class="navlist">
+                   <li><a href="index.html" class="active">Home</a></li>
+                   <li><a href="Services.html">Services</a></li>
+                   <li><a href="about.html">About</a></li>
+                   <li><a href="Contact.html">Contact</a></li>
+                </ul>
+
+                <div class="nav-right">
+                  <a href="cart.html" class="cart-icon">
+                  <i class='bx bx-cart'></i>
+                  <span id="cart-count">0</span>
+                  </a>
+
+                  <!-- LOGIN ICON -->
+                  <a href="profile.html" class="login-icon">
+                      <i class='bx bx-user-circle'></i>
+                  </a>
+
+
+                  <div id="welcomeUser"></div>
+                  <button onclick="logoutUser()" id="logoutBtn">Logout</button>
+                  <script>
+                  const user = localStorage.getItem("loggedInUser");
+                  if (user) {
+                    document.getElementById("welcomeUser").innerText = "Welcome, " + user;
+                }
+
+                  function logoutUser() {
+                  localStorage.removeItem("loggedInUser");
+                  window.location.href = "login.html";
+                  }
+                 </script>
+
+
+                   <a href="tel:8877754715" class="button">Order Now</a>
+                   <div class="bx bx-menu" id="menu-icon"></div>
+                </div>
+            </nav>
+
+            <section class="slider">
+                <ol class="viewport" tabindex="1">
+                    <li class="slide">
+                        <div class="snapper" style="background-image: url(https://img.freepik.com/free-photo/black-friday-sales-sign-neon-light_23-2151833076.jpg?semt=ais_hybrid&w=740&q=80);">
+                            <section class="hero">
+                                <h1>Our Services</h1>
+                                <p>Explore our premium travel services designed for your comfort and adventure.</p>
+                                <div class="container">
+                                    <h2>Explore the World with Us</h2>
+                                    <p>
+                                        Traveling opens the door to new cultures, breathtaking landscapes, and unforgettable experiences. 
+                                        Our tour and travel services are designed to make your journeys hassle-free and full of adventure.
+                                        <span id="dots">...</span><span id="more">
+                                            Whether you are looking for serene beaches, majestic mountains, or vibrant cities, 
+                                            we provide tailored packages to meet your needs. With expert guides, comfortable transport, 
+                                            and affordable prices, your dream destinations are now within reach. Book your next trip today 
+                                            and embark on a memorable journey with us!
+                                        </span>
+                                    </p>
+                                    <button onclick="readMore()" id="myBtn">Read More</button>
+                                </div>
+                            </section>
+                        </div>
+                    </li>
+                    
+                    <li class="slide">
+                        <div class="snapper" style="background-image: url(https://media.istockphoto.com/id/1272443126/photo/cheerful-young-asian-woman-receiving-a-box-full-of-colourful-and-fresh-organic-groceries.jpg?s=612x612&w=0&k=20&c=YuEGCSBUXegDditYbb44AQDutbmV0ufhdBDI1hwJZ5c=);"></div>
+                    </li>
+                    
+                    <li class="slide">
+                        <div class="snapper" style="background-image: url(https://5.imimg.com/data5/XT/PU/MY-50735079/vegetables-delivery-services.png);"></div>
+                    </li>
+
+                    <li class="slide">
+                        <div class="snapper" style="background-image: url(https://media.istockphoto.com/id/1328853722/photo/over-the-shoulder-view-of-young-asian-woman-doing-home-delivery-grocery-shopping-online-with.jpg?s=612x612&w=0&k=20&c=OXmKDgC3g3nb8mcG1bxP4WLqyjHvdZ9yWfY1gO9jAYA=);"></div>
+                    </li>
+
+                    <li class="slide">
+                        <div class="snapper" style="background-image: url(https://hips.hearstapps.com/hmg-prod/images/best-fruit-and-veg-delivery-boxes-1647261651.jpg);"></div>
+                    </li>
+                </ol>    
+            </section>
+
+            <center> <h1><b><i>WELCOME To Your DailyDash</i></b></h1></center>
+    </header>
+
+    <section class="main">
+        <div class="content-part-1">
+            <div class="content-part-1-h3">Our Products</div>
+            <div class="border-bottom"></div>
+            
+            <div class="content-part-1-sub">
+                <a href="grocery.html">
+                <div align="center"><img src="https://tiimg.tistatic.com/fp/1/007/475/grocery-items-013.jpg" width="260" height="170"></div>
+                </a>
+                <div class="content-part-1-sub-h4">Grocery</div>
+            </div>
+
+
+            <div class="content-part-1-sub">
+                <a href="snacks.html">
+                <div align="center"><img src="https://i.etsystatic.com/29356732/r/il/34dc4c/5159352621/il_fullxfull.5159352621_guwf.jpg" width="260" height="170"></div>
+                </a>
+                <div class="content-part-1-sub-h4">Snacks</div>
+            </div>
+            
+            <div class="content-part-1-sub">
+                <a href="beverage.html">
+                <div align="center"><img src="https://vaya.in/careers/wp-content/uploads/2019/03/5-protein-drinks-and-beverages-to-have-post-work-out.jpg" width="260" height="170"></div>
+                </a>
+                <div class="content-part-1-sub-h4">Beverage</div>
+            </div>
+
+            <div class="content-part-1-sub">
+                <a href="sweets.html">
+                <div align="center"><img src="https://www.eg2i.com/uploads/product_image/product_795_1.jpg" width="260" height="170"></div>
+                </a>
+                <div class="content-part-1-sub-h4">Sweets</div>
+            </div>
+            
+            <div class="content-part-1-sub">
+                <a href="mediciens.html">
+                <div align="center"><img src="https://care24hospital.in/wp-content/uploads/2020/12/Rectangle-3.jpg" width="260" height="170"></div>
+                </a>
+                <div class="content-part-1-sub-h4">Mediciens</div>
+            </div>
+            
+            <div class="content-part-1-sub">
+                <a href="vegetable.html">
+                <div align="center"><img src="https://static.vecteezy.com/system/resources/previews/051/334/740/non_2x/assorted-fresh-vegetables-including-carrots-tomatoes-broccoli-eggplant-cabbage-and-zucchini-showcasing-vibrant-colors-and-healthy-produce-png.png" width="260" height="170"></div>
+                </a>
+                <div class="content-part-1-sub-h4">Vegetables</div>
+            </div>
+            
+            <div class="content-part-1-sub">
+                <a href="dairy.html">
+                <div align="center"><img src="https://www.asknestle.in/sites/default/files/2022-06/Role-of-dairy-products-in-supporting-healthy-immune-system-in-children_640x380.jpg" width="260" height="170"></div>
+                </a>
+                <div class="content-part-1-sub-h4">Dairy product</div>
+            </div>
+            
+            <div class="content-part-1-sub">
+                <a href="fruit.html">
+                <div align="center"><img src="https://www.euroschoolindia.com/blogs/wp-content/uploads/2023/04/ways-to-eat-more-fruit.jpg" width="260" height="170"></div>
+                </a>
+                <div class="content-part-1-sub-h4">Fruits</div>
+            </div>
+
+            <div class="content-part-1-sub">
+                <a href="home.html">
+                <div align="center"><img src="https://3dbrute.com/wp-content/uploads/full/2023/03/s1-copy94.jpg" width="260" height="170"></div>
+                </a>
+                <div class="content-part-1-sub-h4">Home & Kitchen</div>
+            </div>
+
+            <div class="content-part-1-sub">
+                <a href="stationery.html">
+                <div align="center"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDah4fG25Z9y0thrshMBMeqDMmCtq13II8Gg&s" width="260" height="170"></div>
+                </a>
+                <div class="content-part-1-sub-h4">Stationery</div>
+            </div>
+
+            <div class="content-part-1-sub">
+                <a href="bakery.html">
+                <div align="center"><img src="https://www.orderyourchoice.com/117047-large_default/-online-eggless-cake-delivery-j-m-bakery-.jpg" width="260" height="170"></div>
+                </a>
+                <div class="content-part-1-sub-h4">Bakery</div>
+            </div>
+
+            <div class="content-part-1-sub">
+                <a href="electronic.html">
+                <div align="center"><img src="https://5.imimg.com/data5/AL/RP/GQ/SELLER-57010916/electronic-products-500x500.jpg" width="260" height="170"></div>
+                </a>
+                <div class="content-part-1-sub-h4">Electronics</div>
+            </div>
+       </div>   
+    </section>
+
+    <div class="tieup-section">
+    <h2>Our Tie-up Companies</h2>
+
+    <div class="tieup-slider">
+        <div class="tieup-track">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Haldiram%27s_Logo_SVG.svg">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhLFEbSP_Nzc4MCoObkKl_hbbnnzMbYk7Nyg&s">
+            <img src="https://bikano.com/img/bikano-new.png">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSi90DRB81GUB1EjOIMDMH_5nqOy3GZzxcblw&s">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB1Nr9M58Lju5iAH4WAqtno076rWAVdhyAtw&s">
+
+            <!-- duplicate for smooth infinite scroll -->
+            <img src="https://imgproxy.domestika.org/unsafe/w:1200/rs:fill/plain/src://blog-post-open-graph-covers/000/013/782/13782-original.jpg?1744361395">
+            <img src="https://media.potatopro.com/pepsico-new-logo-1200.jpg">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvMnTpo-JhNdbBmEv84zM5j4x7JvuDNqoWJQ&s">
+            <img src="https://img.etimg.com/thumb/height-450,width-600,resizemode-4,imgsize-48810,msid-129011418/hul-share-price-live-updates-huls-beta-indicates-market-resilience.jpg">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Kwality_Walls_logo.svg">
+        </div>
+    </div>
+    </div>
+
+    <section class="main2">
+       <div class="content-part-2">
+        <div class="content-part-2-h2">Blog</div>
+
+        <div class="content-part-2-sub">
+            <div align="center"><img src="Screenshot 2025-08-21 135809.png" alt=""></div>
+            <div class="content-part-2-sub-h4">Thakur Bikram Singh</div>
+            <div class="content-part-2-sub-details">form <span class="1vhd"></span>General Manager In GE</div>
+            <div class="content-part-2-sub-p">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequuntur quaerat amet culpa asperiores voluptates tenetur totam iste sapiente suscipit deserunt! Itaque consectetur excepturi unde soluta assumenda ipsum minus expedita facere?</div>
+            <div><a href="#blog" class="content-part-2-sub-btn">Read More</a></div>
+        </div>
+
+        <div class="content-part-2-sub">
+            <div align="center"><img src="IMG-20240726-WA0001.jpg" alt=""></div>
+            <div class="content-part-2-sub-h4">Gautam Singh</div>
+            <div class="content-part-2-sub-details">form <span class="1vhd"></span>Chief of Panchayat ward 8</div>
+            <div class="content-part-2-sub-p">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequuntur quaerat amet culpa asperiores voluptates tenetur totam iste sapiente suscipit deserunt! Itaque consectetur excepturi unde soluta assumenda ipsum minus expedita facere?</div>
+            <div><a href="#blog" class="content-part-2-sub-btn">Read More</a></div>
+        </div>
+
+        <div class="content-part-2-sub">
+            <div align="center"><img src="IMG-20231008-WA0027.jpg" alt=""></div>
+            <div class="content-part-2-sub-h4">Thakur Binit Singh</div>
+             <div class="content-part-2-sub-details">form <span class="1vhd"></span>CA & Area Manager in TataSteel</div>
+            <div class="content-part-2-sub-p">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequuntur quaerat amet culpa asperiores voluptates tenetur totam iste sapiente suscipit deserunt! Itaque consectetur excepturi unde soluta assumenda ipsum minus expedita facere?</div>
+            <div><a href="#blog" class="content-part-2-sub-btn">Read More</a></div>
+        </div>
+       </div>
+
+       <div class="message">
+        <div class="messagetitle">Send Message</div>
+        <form id="contactform" onsubmit="SendtoWhatsapp(); reset(); return false;">
+            <input type="text" id="name" placeholder="John" name="name" required>
+            <input type="number" id="phone" placeholder="9876543210" name="phone" required>
+            <input type="email" id="email" placeholder="example@gmail.com" name="email" required>
+            <textarea name="your message" id="message" rows="10" placeholder="Your Message"></textarea>
+            <button type="submit" class="btn1" onclick="SendtoWhatsapp">Submit</button>
+            <button type="reset" class="btn2">Reset</button>
+        </form>
+       </div>
+</div>
+    </section>
+
+      <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section about">
+      <h3>About Us</h3>
+      <p>
+        We provide top-notch services and solutions to make your life easier. 
+        Our mission is to deliver quality and build trust with our customers.
+      </p>
+    </div>
+
+    <div class="footer-section links">
+      <h3>Quick Links</h3>
+      <ul>
+         <li><a href="index.html">Home</a></li>
+         <li><a href="Services.html">Services</a></li>
+         <li><a href="about.html">About</a></li>
+         <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section contact">
+      <h3>Contact</h3>
+      <p>Email: officialharshvardhan024@gmail.com</p>
+      <p>Phone: +91 8877754715</p>
+      <p>Location: Muzffarpur, India</p>
+    </div>
+
+    <div class="footer-section social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+           <a href="#"><img src="https://www.freepnglogos.com/uploads/facebook-logo-icon/facebook-logo-icon-facebook-icon-png-images-icons-and-png-backgrounds-1.png" alt="Facebook"></a>
+           <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3AZ5JwF4J989bhdvZjqP-mPqGnfZstlxz_Q&s" alt="Twitter"></a>
+           <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK5zQ42vVBoRGGYD7A6pKnIIRAT_G-cFVZbA&s" alt="Instagram"></a>
+           <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTllNbtXaEUaCuGkcHhD6Wqb7QzOD0KGeYgkw&s" alt="LinkedIn"></a>
+      </div>
+    </div>   
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 DailyDash . All rights reserved.</p>
+  </div>
+</footer>
+
+      <script src="script.js"></script>
+      <script src="message.js"></script>
+</body>
+</html>

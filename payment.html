@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Secure Payment - DailyDash</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<h2>Complete Your Payment</h2>
+<button onclick="payNow()">Pay with Razorpay</button>
+
+<script>
+function payNow() {
+  const pendingOrder = JSON.parse(localStorage.getItem("pendingOrder"));
+
+  var options = {
+    "key": "YOUR_RAZORPAY_KEY_ID", // 👈 yaha apni key daalo
+    "amount": pendingOrder.total * 100, // paisa in paise
+    "currency": "INR",
+    "name": "DailyDash",
+    "description": "Order Payment",
+    "handler": function (response) {
+      saveOrderAfterPayment();
+    },
+    "theme": { "color": "#3399cc" }
+  };
+
+  var rzp = new Razorpay(options);
+  rzp.open();
+}
+
+function saveOrderAfterPayment() {
+  const order = JSON.parse(localStorage.getItem("pendingOrder"));
+  const email = localStorage.getItem("loggedInEmail");
+
+  const orders = JSON.parse(localStorage.getItem("orders_" + email)) || [];
+  orders.push(order);
+
+  localStorage.setItem("orders_" + email, JSON.stringify(orders));
+  localStorage.removeItem("pendingOrder");
+  localStorage.removeItem("cart");
+
+  window.location.href = "order-success.html";
+}
+</script>
+
+</body>
+</html>
